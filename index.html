@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Planteo de Ecuaciones (RM) — Simulacro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --obsidian:#07070A;--obsidian2:#0D0D12;--obsidian3:#13131B;--obsidian4:#1A1A26;--obsidian5:#212133;
+  --emerald:#0A5C40;--emerald2:#0D7A55;--emerald3:#10A070;--emerald4:#14C088;--emerald-glow:rgba(10,92,64,.22);--emerald-soft:rgba(16,160,112,.07);
+  --champagne:#EAD8AC;--gold:#C4A044;--gold2:#DDB85C;--gold3:#F0D07A;--gold4:#F8E8AA;--gold-dark:#7A5818;--gold-glow:rgba(196,160,68,.18);
+  --mauve:#5C3A7A;--mauve2:#7A56A0;--mauve3:#9A78C8;--mauve4:#B89EDE;--mauve-glow:rgba(92,58,122,.25);
+  --sapphire:#1A3A6A;--sapphire2:#2A5A9A;--sapphire3:#4A88D0;--sapphire-glow:rgba(26,58,106,.2);
+  --ruby:#7A1428;--ruby2:#A81E3C;--ruby-glow:rgba(122,20,40,.2);
+  --cream:#F6EFDC;--text2:#CBBF9E;--muted:#7C7260;--muted2:#5C5448;
+  --border:#20202E;--border2:#2E2E40;--border3:#3C3C52;
+  --lux-line:linear-gradient(90deg,transparent 0%,rgba(196,160,68,.4) 30%,rgba(196,160,68,.8) 50%,rgba(196,160,68,.4) 70%,transparent 100%);
+  --lux-line-v:linear-gradient(180deg,transparent 0%,rgba(196,160,68,.5) 40%,rgba(196,160,68,.5) 60%,transparent 100%);
+}
+@keyframes luxShimmer{0%{background-position:200% center;}100%{background-position:-200% center;}}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 0 0 rgba(196,160,68,0);}50%{box-shadow:0 0 18px 2px rgba(196,160,68,.12);}}
+html,body{width:100%;background:var(--obsidian);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.screen{display:none;width:100%;}
+.screen.active{display:block;}
+
+/* REGISTER */
+#screen-register{padding-bottom:14vw;background:radial-gradient(ellipse 70% 40% at 50% -8%,rgba(196,160,68,.10) 0%,transparent 55%),radial-gradient(ellipse 50% 35% at 92% 65%,rgba(10,92,64,.09) 0%,transparent 50%),radial-gradient(ellipse 40% 30% at 5% 80%,rgba(92,58,122,.07) 0%,transparent 50%),var(--obsidian);}
+.reg-topbar{display:flex;align-items:center;justify-content:space-between;padding:5vw 6vw 4vw;border-bottom:1px solid var(--border);background:rgba(7,7,10,.92);position:relative;}
+.reg-topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--lux-line);}
+.reg-brand{font-family:'Playfair Display',serif;font-size:3.2vw;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);font-weight:400;text-shadow:0 0 20px rgba(196,160,68,.15);}
+.reg-badge{font-family:'DM Mono',monospace;font-size:2.4vw;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;padding:.8vw 2.5vw;border:1px solid var(--border2);border-radius:999px;background:rgba(28,28,40,.6);}
+.reg-hero{padding:8vw 6vw 7vw;border-bottom:1px solid var(--border);position:relative;}
+.reg-hero::before{content:'';position:absolute;top:0;left:6vw;right:6vw;height:1px;background:var(--lux-line);}
+.reg-eyebrow{font-family:'DM Mono',monospace;font-size:2.6vw;color:var(--emerald4);letter-spacing:.35em;text-transform:uppercase;margin-bottom:3vw;display:flex;align-items:center;gap:2vw;}
+.reg-eyebrow::before{content:'';display:block;width:6vw;height:1px;background:linear-gradient(90deg,var(--emerald2),var(--emerald4));}
+.reg-h1{font-family:'Playfair Display',serif;font-weight:400;font-size:15vw;line-height:.95;letter-spacing:-.02em;color:var(--cream);margin-bottom:1.5vw;}
+.reg-h1 em{font-style:italic;color:var(--gold3);text-shadow:0 0 30px rgba(196,160,68,.2);}
+.reg-h1 span{display:block;font-size:8vw;color:var(--champagne);font-weight:300;}
+.reg-desc{font-size:4.2vw;color:var(--muted);line-height:1.6;font-style:italic;margin-bottom:5vw;border-left:2px solid var(--gold-dark);padding-left:4vw;background:rgba(196,160,68,.02);padding-top:2vw;padding-bottom:2vw;}
+.reg-desc strong{color:var(--champagne);font-style:normal;}
+.rank-pills{display:flex;gap:2.5vw;flex-wrap:wrap;margin-bottom:2vw;}
+.rank-pill{display:flex;align-items:center;gap:1.8vw;padding:1.8vw 3.5vw;border-radius:999px;font-family:'DM Mono',monospace;font-size:2.8vw;border:1px solid;letter-spacing:.05em;}
+.rp-diamond{background:rgba(165,225,255,.06);border-color:rgba(165,225,255,.25);color:#B8E8FF;}
+.rp-emerald{background:rgba(16,160,112,.08);border-color:rgba(16,160,112,.25);color:var(--emerald4);}
+.rp-gold{background:rgba(196,160,68,.08);border-color:rgba(196,160,68,.25);color:var(--gold3);}
+.rp-mauve{background:rgba(92,58,122,.1);border-color:rgba(154,120,200,.25);color:var(--mauve4);}
+.rp-silver{background:rgba(180,180,200,.05);border-color:rgba(180,180,200,.18);color:#C0C0D8;}
+.rp-dot{width:1.5vw;height:1.5vw;border-radius:50%;}
+.rp-diamond .rp-dot{background:#B8E8FF;box-shadow:0 0 5px #B8E8FF;}
+.rp-emerald .rp-dot{background:var(--emerald4);box-shadow:0 0 5px var(--emerald3);}
+.rp-gold .rp-dot{background:var(--gold3);box-shadow:0 0 5px var(--gold2);}
+.rp-mauve .rp-dot{background:var(--mauve3);box-shadow:0 0 5px var(--mauve2);}
+.rp-silver .rp-dot{background:#C0C0D8;}
+.reg-form{padding:6vw 6vw 0;}
+.field{margin-bottom:4.5vw;}
+.field label{display:block;font-family:'DM Mono',monospace;font-size:2.6vw;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:2vw;}
+.field input{width:100%;padding:4.2vw 4.5vw;background:var(--obsidian3);border:1px solid var(--border2);border-bottom:2px solid var(--border3);border-radius:2px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:5vw;outline:none;-webkit-appearance:none;transition:border-color .25s,background .25s,box-shadow .25s;}
+.field input:focus{border-bottom-color:var(--emerald4);background:var(--obsidian4);box-shadow:0 2px 12px rgba(16,160,112,.08);}
+.field input::placeholder{color:var(--muted2);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:3.5vw;}
+.area-section-title{font-family:'DM Mono',monospace;font-size:2.6vw;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:3.5vw;margin-top:1vw;}
+.areas-list{display:flex;flex-direction:column;gap:3vw;margin-bottom:7vw;}
+.area-card{display:flex;align-items:center;gap:4vw;padding:4.5vw 5vw;border:1px solid var(--border2);border-radius:2px;cursor:pointer;background:var(--obsidian3);transition:border-color .2s,background .2s,box-shadow .2s;min-height:18vw;position:relative;overflow:hidden;}
+.area-card::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:transparent;transition:background .2s;}
+.area-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:transparent;transition:background .2s;}
+.area-card.selected{border-color:var(--emerald3);background:rgba(16,160,112,.06);box-shadow:0 0 20px rgba(16,160,112,.06);}
+.area-card.selected::after{background:linear-gradient(180deg,var(--emerald4),var(--emerald));}
+.area-card.selected::before{background:linear-gradient(90deg,transparent,var(--emerald3),transparent);}
+.ac-radio{width:5.5vw;height:5.5vw;border-radius:50%;border:1.5px solid var(--border3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,box-shadow .2s;}
+.area-card.selected .ac-radio{border-color:var(--emerald4);box-shadow:0 0 8px rgba(16,160,112,.3);}
+.ac-radio-dot{width:2.2vw;height:2.2vw;border-radius:50%;background:var(--emerald4);transform:scale(0);transition:transform .2s;}
+.area-card.selected .ac-radio-dot{transform:scale(1);}
+.ac-icon{font-size:7vw;flex-shrink:0;line-height:1;}
+.ac-info{flex:1;}
+.ac-name{font-family:'Playfair Display',serif;font-size:5vw;font-weight:500;color:var(--cream);margin-bottom:1vw;}
+.ac-sub{font-size:3.2vw;color:var(--muted);line-height:1.3;font-style:italic;}
+.btn-start{width:100%;padding:5.5vw;background:transparent;border:1px solid var(--border3);border-radius:2px;color:var(--muted);font-family:'Playfair Display',serif;font-weight:500;font-size:4.2vw;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:all .3s;opacity:.25;pointer-events:none;position:relative;overflow:hidden;}
+.btn-start.ready{opacity:1;pointer-events:all;border-color:var(--gold-dark);color:var(--gold2);animation:goldPulse 3s ease infinite;}
+.btn-start.ready::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);}
+.btn-start.ready:active{background:var(--gold);color:var(--obsidian);animation:none;}
+
+/* EXAM */
+#screen-exam{display:none;}
+#screen-exam.active{display:block;padding-bottom:22vw;background:var(--obsidian);}
+.top-bar{position:sticky;top:0;z-index:100;background:rgba(7,7,10,.98);border-bottom:1px solid var(--border);padding:3vw 5vw 2.5vw;position:relative;}
+.top-bar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.5;}
+.bar-r1{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5vw;}
+.bar-name{font-family:'DM Mono',monospace;font-size:2.8vw;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%;}
+.bar-name strong{color:var(--champagne);font-family:'Playfair Display',serif;font-size:3.2vw;}
+.bar-scores{display:flex;gap:3vw;}
+.s-ok{font-family:'DM Mono',monospace;font-size:3vw;color:var(--emerald4);}
+.s-err{font-family:'DM Mono',monospace;font-size:3vw;color:var(--ruby2);}
+.bar-r2{display:flex;align-items:center;gap:2.5vw;}
+.bar-qnum{font-family:'DM Mono',monospace;font-size:2.8vw;color:var(--muted);white-space:nowrap;min-width:10vw;}
+.prog-track{flex:1;height:1.5px;background:var(--border2);border-radius:999px;overflow:hidden;}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--emerald2),var(--emerald4),var(--gold2));border-radius:999px;transition:width .4s ease;}
+.bar-pct{font-family:'DM Mono',monospace;font-size:2.8vw;color:var(--muted);min-width:7vw;text-align:right;}
+.stage{padding:4vw 5vw;}
+.timer-row{display:flex;align-items:center;gap:4vw;padding:3.5vw 4.5vw;background:var(--obsidian3);border:1px solid var(--border2);border-radius:2px;margin-bottom:4vw;position:relative;overflow:hidden;}
+.timer-row::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.4;}
+.timer-ring{position:relative;width:13vw;height:13vw;flex-shrink:0;}
+.timer-ring svg{transform:rotate(-90deg);width:100%;height:100%;}
+.ring-bg{stroke:var(--border2);fill:none;stroke-width:2;}
+.ring-bar{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:125.6;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear,stroke .5s;}
+.ring-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'DM Mono',monospace;font-weight:500;font-size:3.5vw;color:var(--cream);}
+.tr-ok .ring-bar{stroke:var(--emerald4);}
+.tr-mid .ring-bar{stroke:var(--gold2);}
+.tr-low .ring-bar{stroke:var(--ruby2);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.15;}}
+.tr-low .ring-txt{color:var(--ruby2);animation:pulse 1s infinite;}
+.timer-meta{flex:1;}
+.timer-strong{font-family:'Playfair Display',serif;font-size:4.2vw;color:var(--champagne);display:block;margin-bottom:.8vw;}
+.timer-sub{font-size:3vw;color:var(--muted);font-style:italic;}
+.q-card{background:var(--obsidian3);border:1px solid var(--border2);border-radius:2px;padding:5.5vw 5vw;position:relative;overflow:hidden;margin-bottom:3vw;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.q-card.T::before{background:linear-gradient(90deg,var(--gold-dark),var(--gold3));}
+.q-card.F::before{background:linear-gradient(90deg,var(--emerald),var(--emerald4));}
+.q-card.U::before{background:linear-gradient(90deg,var(--mauve),var(--mauve4));}
+.q-card.C::before{background:linear-gradient(90deg,var(--sapphire),var(--sapphire3));}
+.q-card.c-ok{border-color:rgba(16,160,112,.4);}
+.q-card.c-err{border-color:rgba(168,30,60,.4);}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.q-card.c-err{animation:shake .22s ease;}
+.q-meta{display:flex;align-items:center;gap:2.5vw;margin-bottom:4vw;}
+.q-badge{padding:.9vw 3vw;border-radius:2px;font-family:'DM Mono',monospace;font-size:2.3vw;letter-spacing:.15em;text-transform:uppercase;border:1px solid;}
+.T .q-badge{color:var(--gold3);border-color:rgba(196,160,68,.28);background:rgba(196,160,68,.06);}
+.F .q-badge{color:var(--emerald4);border-color:rgba(16,160,112,.22);background:rgba(16,160,112,.05);}
+.U .q-badge{color:var(--mauve4);border-color:rgba(92,58,122,.28);background:rgba(92,58,122,.07);}
+.C .q-badge{color:var(--sapphire3);border-color:rgba(42,90,154,.22);background:rgba(42,90,154,.06);}
+.q-tema{font-size:3vw;color:var(--muted);font-style:italic;}
+.q-text{font-family:'Playfair Display',serif;font-size:4.8vw;line-height:1.6;color:var(--cream);margin-bottom:5vw;font-weight:400;}
+.katex{font-size:.95em !important;}
+.katex .frac-line{border-bottom-width:.07em;}
+.q-text .katex{font-size:1em !important;}
+.options{display:flex;flex-direction:column;gap:2.5vw;}
+.opt{display:flex;align-items:flex-start;gap:3.5vw;padding:4vw 4.5vw;border:1px solid var(--border2);border-radius:2px;cursor:pointer;background:var(--obsidian4);transition:all .15s;user-select:none;min-height:13vw;}
+.opt:active:not(.dis){border-color:var(--emerald3);background:rgba(16,160,112,.06);}
+.opt-lt{font-family:'Playfair Display',serif;font-size:3.8vw;font-weight:700;min-width:5vw;padding-top:.5vw;color:var(--muted);flex-shrink:0;}
+.opt-tx{font-family:'Cormorant Garamond',serif;font-size:4.2vw;line-height:1.55;color:var(--cream);}
+.opt.opt-display{align-items:center;}
+.opt.opt-display .opt-tx{display:flex;align-items:center;}
+.opt-tx .katex-display{margin:0;}
+.opt-tx .katex{font-size:1em !important;}
+.opt.c-ok{background:rgba(10,92,64,.14);border-color:rgba(16,160,112,.45);}
+.opt.c-ok .opt-lt{color:var(--emerald4);}
+.opt.c-err{background:rgba(122,20,40,.1);border-color:rgba(168,30,60,.45);}
+.opt.c-err .opt-lt{color:var(--ruby2);}
+.opt.dis{cursor:default;pointer-events:none;}
+.tip-box{display:none;margin-top:4vw;padding:4vw 4.5vw;border-radius:2px;border-left:2px solid;font-size:3.8vw;line-height:1.65;color:var(--text2);background:rgba(7,7,10,.7);font-style:italic;}
+.tip-box.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.tip-box.show{animation:fadeUp .2s ease;}
+.T .tip-box{border-color:var(--gold2);}
+.F .tip-box{border-color:var(--emerald4);}
+.U .tip-box{border-color:var(--mauve3);}
+.C .tip-box{border-color:var(--sapphire3);}
+.c-ok .tip-box{border-color:var(--emerald4) !important;}
+.c-err .tip-box{border-color:var(--ruby2) !important;}
+.tip-lbl{font-family:'DM Mono',monospace;font-size:2.6vw;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5vw;font-style:normal;}
+.c-ok .tip-lbl{color:var(--emerald4);}
+.c-err .tip-lbl{color:var(--ruby2);}
+.to-badge{display:none;margin-top:3vw;padding:3vw 4vw;border-radius:2px;background:rgba(122,20,40,.08);border:1px solid rgba(168,30,60,.2);font-size:3.5vw;color:var(--ruby2);text-align:center;font-style:italic;}
+.to-badge.show{display:block;}
+.bottom-nav{position:sticky;bottom:0;z-index:100;background:rgba(7,7,10,.98);border-top:1px solid var(--border);padding:3.5vw 5vw;display:flex;align-items:center;justify-content:space-between;min-height:16vw;position:relative;}
+.bottom-nav::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.4;}
+.result-stamp{font-family:'Playfair Display',serif;font-size:4vw;font-weight:500;letter-spacing:.03em;}
+.rs-ok{color:var(--emerald4);}
+.rs-err{color:var(--ruby2);}
+.rs-to{color:var(--gold2);}
+.btn-next{display:none;align-items:center;gap:2.5vw;padding:3.5vw 7vw;border:1px solid var(--gold-dark);border-radius:2px;cursor:pointer;background:transparent;color:var(--gold2);font-family:'Playfair Display',serif;font-weight:500;font-size:3.8vw;letter-spacing:.15em;text-transform:uppercase;min-height:13vw;transition:all .2s;}
+.btn-next.show{display:flex;}
+.btn-next:active{background:var(--gold);color:var(--obsidian);}
+
+/* RESULTS */
+#screen-results{background:radial-gradient(ellipse 55% 28% at 50% 0%,rgba(10,92,64,.09) 0%,transparent 50%),radial-gradient(ellipse 40% 25% at 100% 100%,rgba(92,58,122,.06) 0%,transparent 50%),var(--obsidian);padding-bottom:14vw;}
+.r-topbar{padding:6vw 6vw 5vw;border-bottom:1px solid var(--border);background:rgba(7,7,10,.92);position:sticky;top:0;z-index:10;position:relative;}
+.r-topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--lux-line);}
+.r-eyebrow{font-family:'DM Mono',monospace;font-size:2.4vw;color:var(--emerald4);letter-spacing:.35em;text-transform:uppercase;margin-bottom:1.5vw;}
+.r-title{font-family:'Playfair Display',serif;font-weight:400;font-size:7.5vw;color:var(--cream);margin-bottom:1vw;}
+.r-student{font-size:3.2vw;color:var(--muted);font-style:italic;}
+.r-student strong{color:var(--champagne);font-style:normal;font-family:'Playfair Display',serif;}
+.r-body{padding:5vw 5.5vw 0;}
+.rank-hero{margin-bottom:5vw;padding:6vw 5vw;border-radius:2px;border:1px solid;position:relative;overflow:hidden;}
+.rank-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);}
+.rank-diamond{background:rgba(165,225,255,.04);border-color:rgba(165,225,255,.28);}
+.rank-emerald{background:rgba(16,160,112,.06);border-color:rgba(16,160,112,.28);}
+.rank-gold{background:rgba(196,160,68,.07);border-color:rgba(196,160,68,.28);}
+.rank-mauve{background:rgba(92,58,122,.08);border-color:rgba(154,120,200,.25);}
+.rank-silver{background:rgba(180,180,200,.04);border-color:rgba(180,180,200,.2);}
+.rank-bronze{background:rgba(140,90,50,.05);border-color:rgba(180,120,70,.2);}
+.rank-inner{display:flex;align-items:center;gap:5vw;}
+.rank-icon{font-size:14vw;line-height:1;flex-shrink:0;}
+.rank-badge-box{display:flex;flex-direction:column;align-items:center;justify-content:center;width:20vw;height:20vw;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;position:relative;background:rgba(0,0,0,.25);}
+.rank-badge-box::before{content:'';position:absolute;inset:3px;border-radius:50%;border:0.5px solid currentColor;opacity:.4;}
+.rank-badge-pct{font-family:'Playfair Display',serif;font-size:7vw;font-weight:300;line-height:1;letter-spacing:-.02em;}
+.rank-badge-label{font-family:'DM Mono',monospace;font-size:2.2vw;letter-spacing:.25em;text-transform:uppercase;opacity:.7;margin-top:.5vw;}
+.rank-diamond .rank-badge-box{color:#C8EEFF;box-shadow:0 0 20px rgba(200,238,255,.15);}
+.rank-emerald .rank-badge-box{color:var(--emerald4);box-shadow:0 0 20px rgba(16,160,112,.15);}
+.rank-gold .rank-badge-box{color:var(--gold3);box-shadow:0 0 20px rgba(196,160,68,.18);}
+.rank-mauve .rank-badge-box{color:var(--mauve4);box-shadow:0 0 20px rgba(92,58,122,.2);}
+.rank-silver .rank-badge-box{color:#C8C8DE;box-shadow:0 0 12px rgba(200,200,220,.1);}
+.rank-bronze .rank-badge-box{color:#D0986A;box-shadow:0 0 12px rgba(208,152,106,.1);}
+.rank-info{flex:1;}
+.rank-label{font-family:'DM Mono',monospace;font-size:2.4vw;letter-spacing:.35em;text-transform:uppercase;margin-bottom:1vw;}
+.rank-accent{font-family:'Playfair Display',serif;font-size:7vw;font-weight:700;line-height:1.1;margin-bottom:2vw;letter-spacing:.01em;}
+.rank-diamond .rank-accent{color:#C8EEFF;text-shadow:0 0 20px rgba(200,238,255,.3);}
+.rank-emerald .rank-accent{color:var(--emerald4);text-shadow:0 0 20px rgba(16,160,112,.25);}
+.rank-gold .rank-accent{color:var(--gold3);text-shadow:0 0 20px rgba(196,160,68,.25);}
+.rank-mauve .rank-accent{color:var(--mauve4);text-shadow:0 0 20px rgba(154,120,200,.25);}
+.rank-silver .rank-accent{color:#C8C8DE;}
+.rank-bronze .rank-accent{color:#D0986A;}
+.rank-title{font-family:'Playfair Display',serif;font-size:8vw;font-weight:700;line-height:1;margin-bottom:1.5vw;}
+.rank-sub{font-size:3.8vw;color:var(--champagne);font-style:italic;line-height:1.5;margin-top:1.5vw;opacity:.9;}
+.rank-diamond .rank-label,.rank-diamond .rank-title{color:#C8EEFF;}
+.rank-emerald .rank-label,.rank-emerald .rank-title{color:var(--emerald4);}
+.rank-gold .rank-label,.rank-gold .rank-title{color:var(--gold3);}
+.rank-mauve .rank-label,.rank-mauve .rank-title{color:var(--mauve4);}
+.rank-silver .rank-label,.rank-silver .rank-title{color:#C8C8DE;}
+.rank-bronze .rank-label,.rank-bronze .rank-title{color:#D0986A;}
+.r-score-hero{background:var(--obsidian3);border:1px solid var(--border2);border-radius:2px;padding:6vw 5vw;margin-bottom:4vw;display:flex;align-items:center;gap:5vw;position:relative;overflow:hidden;}
+.r-score-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.5;}
+.big-score{font-family:'Playfair Display',serif;font-weight:300;font-size:22vw;line-height:1;letter-spacing:-.03em;flex-shrink:0;}
+.bg-diamond{color:#C8EEFF;text-shadow:0 0 30px rgba(180,220,255,.25);}
+.bg-emerald{color:var(--emerald4);text-shadow:0 0 30px rgba(16,160,112,.2);}
+.bg-gold{color:var(--gold3);text-shadow:0 0 30px rgba(196,160,68,.2);}
+.bg-mauve{color:var(--mauve4);text-shadow:0 0 30px rgba(92,58,122,.25);}
+.bg-silver{color:#C8C8DE;}
+.bg-bronze{color:#D0986A;}
+.score-right{flex:1;}
+.score-label{font-family:'DM Mono',monospace;font-size:2.3vw;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5vw;}
+.score-detail{font-size:3.8vw;color:var(--champagne);font-style:italic;margin-bottom:2vw;line-height:1.4;font-family:'Playfair Display',serif;}
+.score-bar-track{width:100%;height:6px;background:var(--border3);border-radius:999px;overflow:hidden;margin-top:2vw;}
+.score-bar-fill{height:100%;border-radius:999px;width:0%;transition:width 1.4s cubic-bezier(.16,1,.3,1) .4s;box-shadow:0 0 10px currentColor;}
+.r-msg{font-family:'Playfair Display',serif;font-size:4.2vw;font-style:italic;border:1px solid var(--border2);border-left:3px solid var(--gold2);border-radius:1vw;padding:5vw 5.5vw;margin-bottom:4.5vw;line-height:1.8;color:var(--champagne);background:var(--obsidian3);position:relative;overflow:hidden;}
+.r-msg::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.3;}
+.r-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:4.5vw;}
+.r-stat-box{background:var(--obsidian3);border:1px solid var(--border2);border-radius:2px;padding:5.5vw 2vw 4.5vw;text-align:center;position:relative;overflow:hidden;}
+.r-stat-box::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;background:var(--lux-line);opacity:.4;}
+.r-stat-num{font-family:'Playfair Display',serif;font-size:10vw;font-weight:300;line-height:1;margin-bottom:1.5vw;}
+.r-stat-lbl{font-family:'DM Mono',monospace;font-size:2.3vw;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+.r-stat-green .r-stat-num{color:var(--emerald4);}
+.r-stat-red .r-stat-num{color:var(--ruby2);}
+.r-stat-yellow .r-stat-num{color:var(--gold2);}
+.r-highlights{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-bottom:4.5vw;}
+.r-hl-box{background:var(--obsidian3);border:1px solid var(--border2);border-radius:2px;padding:4.5vw 4.5vw;}
+.r-hl-tag{font-family:'DM Mono',monospace;font-size:2.5vw;font-weight:500;letter-spacing:.1em;margin-bottom:2.5vw;display:flex;align-items:center;gap:1.5vw;}
+.r-hl-tag.up{color:var(--emerald4);}
+.r-hl-tag.dn{color:var(--ruby2);}
+.r-hl-lbl{font-family:'DM Mono',monospace;font-size:2.2vw;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:1vw;}
+.r-hl-tema{font-family:'Playfair Display',serif;font-size:3.8vw;color:var(--cream);font-style:italic;margin-bottom:1.5vw;line-height:1.3;}
+.r-hl-score{font-family:'DM Mono',monospace;font-size:2.8vw;color:var(--muted);}
+.r-breakdown-box{background:var(--obsidian3);border:1px solid var(--border2);border-radius:2px;padding:5.5vw 5vw 4vw;margin-bottom:5vw;position:relative;overflow:hidden;}
+.r-breakdown-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.5;}
+.r-breakdown-title{font-family:'DM Mono',monospace;font-size:2.4vw;font-weight:500;color:var(--gold2);letter-spacing:.25em;text-transform:uppercase;margin-bottom:5vw;}
+.bd-row{display:flex;align-items:center;gap:3vw;margin-bottom:3.5vw;}
+.bd-lbl{font-family:'Cormorant Garamond',serif;font-size:3.6vw;color:var(--champagne);min-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bd-track{flex:1;height:3px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;}
+.bd-bar{height:100%;border-radius:999px;filter:brightness(1.15);}
+.bd-sc{font-family:'Cormorant Garamond',serif;font-size:3.4vw;min-width:14vw;text-align:right;font-style:italic;letter-spacing:.02em;}
+.sheets-status{margin-bottom:4.5vw;padding:3.5vw 4.5vw;border-radius:2px;font-family:'DM Mono',monospace;font-size:3vw;text-align:center;letter-spacing:.08em;}
+.sheets-ok{background:rgba(10,92,64,.08);border:1px solid rgba(16,160,112,.2);color:var(--emerald4);}
+.sheets-err{background:rgba(122,20,40,.06);border:1px solid rgba(168,30,60,.18);color:var(--ruby2);}
+.sheets-saving{background:rgba(196,160,68,.05);border:1px solid rgba(196,160,68,.18);color:var(--gold2);}
+.r-actions{display:flex;justify-content:center;}
+.btn-retry{display:inline-flex;align-items:center;gap:3vw;padding:4.5vw 10vw;border:1px solid var(--gold-dark);border-radius:2px;cursor:pointer;background:transparent;color:var(--gold2);font-family:'Playfair Display',serif;font-weight:500;font-size:4vw;letter-spacing:.2em;text-transform:uppercase;min-height:14vw;transition:all .25s;position:relative;overflow:hidden;}
+.btn-retry::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--lux-line);opacity:.6;}
+.btn-retry:active{background:var(--gold);color:var(--obsidian);}
+.saving-toast{position:fixed;bottom:6vw;left:50%;transform:translateX(-50%) translateY(5vw);padding:3vw 7vw;background:rgba(10,92,64,.15);border:1px solid rgba(16,160,112,.3);border-radius:999px;color:var(--emerald4);font-family:'DM Mono',monospace;font-size:3vw;opacity:0;transition:all .35s;z-index:999;pointer-events:none;white-space:nowrap;letter-spacing:.1em;}
+.saving-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.bd-legend{display:flex;flex-wrap:wrap;gap:2vw 4vw;margin-bottom:4vw;padding-bottom:4vw;border-bottom:1px solid var(--border);}
+.bd-leg-item{display:flex;align-items:center;gap:1.5vw;font-family:'DM Mono',monospace;font-size:2.2vw;color:var(--muted);letter-spacing:.08em;}
+.bd-leg-dot{width:2vw;height:2vw;border-radius:50%;flex-shrink:0;}
+@keyframes slideIn{from{opacity:0;transform:translateX(6vw);}to{opacity:1;transform:translateY(0);}}
+@keyframes slideOut{from{opacity:1;transform:translateX(0);}to{opacity:0;transform:translateX(-6vw);}}
+.q-anim{animation:slideIn .25s ease;}
+.q-anim.out{animation:slideOut .16s ease forwards;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.rank-hero{animation:fadeIn .5s ease .1s both;}
+.ac-icon-photo{position:relative;flex-shrink:0;width:15vw;height:15vw;padding:2px;border-radius:50%;background:linear-gradient(135deg,#F8ECA8,#C8A448,#7A5618,#C8A448,#F8ECA8);}
+.area-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center top;display:block;filter:brightness(0.95) contrast(1.05);border:2px solid #07070A;}
+.area-photo-ring{display:none;}
+.area-card:hover .area-photo{filter:brightness(1.05) contrast(1.05);}
+</style>
+</head>
+<body>
+
+<!-- REGISTRO -->
+<div class="screen active" id="screen-register">
+  <div class="reg-topbar">
+    <span class="reg-brand">UNI · UNMS · PUCP · UNSA</span>
+    <span class="reg-badge">Admisión 2026</span>
+  </div>
+  <div class="reg-hero">
+    <div class="reg-eyebrow">Simulacro Oficial</div>
+    <h1 class="reg-h1"><em>Planteo de</em><span>Ecuaciones</span></h1>
+    <p class="reg-desc" id="reg-desc"><strong>40 preguntas</strong> · Corrección instantánea · Tips de resolución</p>
+  </div>
+  <div class="reg-form">
+    <div class="field-row">
+      <div class="field"><label>Nombre</label><input id="inp-n" type="text" placeholder="Ing. David" autocomplete="given-name" oninput="chk()"></div>
+      <div class="field"><label>Apellido</label><input id="inp-a" type="text" placeholder="Samuel" autocomplete="family-name" oninput="chk()"></div>
+    </div>
+    <div class="area-section-title">Área de postulación</div>
+    <div class="areas-list">
+      <div class="area-card" onclick="selArea('Biomédicas',this)">
+        <div class="ac-radio"><div class="ac-radio-dot"></div></div>
+        <div class="ac-icon">🩺</div>
+        <div class="ac-info"><div class="ac-name">Biomédicas</div><div class="ac-sub">Medicina, Enfermería, Farmacia</div></div>
+      </div>
+      <div class="area-card" onclick="selArea('Ingenierías',this)">
+        <div class="ac-radio"><div class="ac-radio-dot"></div></div>
+        <div class="ac-icon">⚙️</div>
+        <div class="ac-info"><div class="ac-name">Ingenierías</div><div class="ac-sub">Civil, Sistemas, Electrónica</div></div>
+      </div>
+      <div class="area-card" onclick="selArea('Sociales',this)">
+        <div class="ac-radio"><div class="ac-radio-dot"></div></div>
+        <div class="ac-icon">📚</div>
+        <div class="ac-info"><div class="ac-name">Sociales</div><div class="ac-sub">Derecho, Psicología, CCSS</div></div>
+      </div>
+    </div>
+    <button class="btn-start" id="btn-start" onclick="startExam()">Comenzar Examen →</button>
+  </div>
+</div>
+
+<!-- EXAMEN -->
+<div class="screen" id="screen-exam">
+  <div class="top-bar">
+    <div class="bar-r1">
+      <div class="bar-name" id="bar-st">—</div>
+      <div class="bar-scores"><span class="s-ok" id="bar-ok">0 ✓</span><span class="s-err" id="bar-err">0 ✗</span></div>
+    </div>
+    <div class="bar-r2">
+      <span class="bar-qnum" id="bar-ctr">1/40</span>
+      <div class="prog-track"><div class="prog-fill" id="bar-fill"></div></div>
+      <span class="bar-pct" id="bar-pct">0%</span>
+    </div>
+  </div>
+  <div class="stage"><div id="qw"></div></div>
+  <div class="bottom-nav">
+    <div class="result-stamp" id="rst"></div>
+    <button class="btn-next" id="btn-nx" onclick="nxt()">Siguiente <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+  </div>
+</div>
+
+<!-- RESULTADOS -->
+<div class="screen" id="screen-results">
+  <div class="r-topbar">
+    <div class="r-eyebrow">Resultado Final</div>
+    <div class="r-title">Examen Completado</div>
+    <div class="r-student" id="r-st">—</div>
+  </div>
+  <div class="r-body">
+    <div class="r-score-hero">
+      <div class="big-score" id="r-score">—</div>
+      <div class="score-right">
+        <div class="score-label">Puntaje Final / 100</div>
+        <div class="score-detail" id="r-pct">—</div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="r-bar"></div></div>
+      </div>
+    </div>
+    <div class="r-msg" id="r-msg">—</div>
+    <div class="r-stats-row">
+      <div class="r-stat-box r-stat-green"><div class="r-stat-num" id="r-ok">0</div><div class="r-stat-lbl">Correctas</div></div>
+      <div class="r-stat-box r-stat-red"><div class="r-stat-num" id="r-err">0</div><div class="r-stat-lbl">Incorrectas</div></div>
+      <div class="r-stat-box r-stat-yellow"><div class="r-stat-num" id="r-to">0</div><div class="r-stat-lbl">Sin tiempo</div></div>
+    </div>
+    <div class="r-highlights" id="r-highlights"></div>
+    <div class="r-breakdown-box">
+      <div class="r-breakdown-title">Rendimiento por tema</div>
+      <div id="r-bk"></div>
+    </div>
+    <div id="sheets-status" class="sheets-status" style="display:none"></div>
+    <div class="r-actions"><button class="btn-retry" onclick="retry()">↺ Nuevo intento</button></div>
+  </div>
+</div>
+
+<div class="saving-toast" id="toast">✓ Guardado en Sheets</div>
+
+<script>
+var APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwrVJ6YWfMGxJS-EckL1sHe-AEXP5mSlu4RhhVyyvmycOy_CRoh7KSNYPbehFWUHcsq/exec';
+
+var RANKS=[
+  {min:95,max:100,cls:'rank-diamond',scoreCls:'bg-diamond',icon:'💎',label:'Diamond',title:'Maestro',sub:'Llegaste al nivel más alto. Eso no es suerte, es trabajo real.',barColor:'#C8EEFF',sheetColor:'#BDD7EE'},
+  {min:85,max:94, cls:'rank-emerald',scoreCls:'bg-emerald',icon:'🟢',label:'Esmeralda',title:'Experto', sub:'Tus bases son muy fuertes. El ingreso a UNSA está muy cerca.',barColor:'#10A070',sheetColor:'#C6EFCE'},
+  {min:70,max:84, cls:'rank-gold',   scoreCls:'bg-gold',   icon:'🥇',label:'Oro',     title:'Avanzado',sub:'Estás por encima del promedio. Afina los temas flojos y llegas.',barColor:'#DDB85C',sheetColor:'#FFEB9C'},
+  {min:50,max:69, cls:'rank-mauve',  scoreCls:'bg-mauve',  icon:'🔮',label:'Amatista', title:'Intermedio',sub:'Vas avanzando y se nota. Sigue practicando, los resultados llegan.',barColor:'#9A78C8',sheetColor:'#E2CFED'},
+  {min:30,max:49, cls:'rank-silver', scoreCls:'bg-silver', icon:'🥈',label:'Plata',   title:'En Camino',sub:'Todavía hay trecho, pero ya estás en movimiento. Eso cuenta.',barColor:'#C8C8DE',sheetColor:'#EDEDED'},
+  {min:0, max:29, cls:'rank-bronze', scoreCls:'bg-bronze', icon:'🥉',label:'Bronce',  title:'Empezando',sub:'Este es tu primer paso. Todos comenzamos aquí. Vuelve mañana.',barColor:'#D0986A',sheetColor:'#FFCCBB'}
+];
+function getRank(p){return RANKS.find(function(r){return p>=r.min&&p<=r.max;})||RANKS[RANKS.length-1];}
+
+function renderMath(el){
+  function d(){if(typeof renderMathInElement==='undefined'){setTimeout(d,200);return;}
+  try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,errorColor:'#ef4444',strict:false});}catch(e){}}d();
+}
+
+var QS = [
+  {n:1, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"1. Si \"A excede a B en 7\", ¿cuál es la ecuación correcta?", o:["A - B = 7", "B - A = 7", "A + B = 7", "A = B - 7"], a:0, tip:"A excede a B significa que la diferencia A menos B es igual a 7."},
+  {n:2, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"2. Si \"A es excedido por B en 7\", ¿cuál es la ecuación correcta?", o:["A - B = 7", "B - A = 7", "A + B = 7", "B = A - 7"], a:1, tip:"A es excedido por B significa que B es mayor que A por 7, es decir, B - A = 7."},
+  {n:3, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"3. Si \"M es a N como 4 es a 7\", ¿qué representación usando la constante k es la correcta?", o:["M = 7k, N = 4k", "M = 4k, N = 7k", "M = 4+k, N = 7+k", "M = 4/k, N = 7/k"], a:1, tip:"La relación de M a N en 4 a 7 implica asignar la constante de proporcionalidad (k) a los valores correspondientes: M=4k y N=7k."},
+  {n:4, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"4. Traduce al lenguaje algebraico: \"A es 4 veces B\".", o:["A = 5B", "B = 4A", "A = 4B", "A = B + 4"], a:2, tip:"La palabra \"veces\" significa multiplicación. Por tanto, A = 4 * B."},
+  {n:5, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"5. Traduce prestando atención a la palabra clave: \"A es 4 veces MÁS que B\".", o:["A = 4B", "A = 5B", "A = B + 4", "A = 4 + B"], a:1, tip:"\"4 veces B\" es 4B. \"4 veces MÁS que B\" significa B + 4B = 5B."},
+  {n:6, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"6. ¿Cómo se representan matemáticamente tres números consecutivos?", o:["x, 2x, 3x", "x, x+2, x+4", "x, x+1, x+2", "x, y, z"], a:2, tip:"Los números consecutivos aumentan de uno en uno: x, luego x+1, luego x+2."},
+  {n:7, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"7. ¿Cómo se representan correctamente tres números pares consecutivos?", o:["2x, 2x+2, 2x+4", "x, x+2, x+4", "2x, 2x+1, 2x+2", "x, 2x, 3x"], a:0, tip:"La forma general de un número par es 2x. Los siguientes pares se forman sumando 2."},
+  {n:8, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"8. Traduce al lenguaje algebraico: \"El cuadrado de la suma de x e y\".", o:["x² + y²", "x² + y", "(x + y)²", "x + y²"], a:2, tip:"Primero se hace la suma (x+y) y a ese total se le eleva al cuadrado: (x+y)²."},
+  {n:9, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"9. Traduce al lenguaje algebraico: \"La suma de los cuadrados de x e y\".", o:["(x + y)²", "x² + y²", "2x + 2y", "(xy)²"], a:1, tip:"Se eleva cada valor al cuadrado por separado y luego se suman: x² + y²."},
+  {n:10, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"10. Traduce: \"La suma de las inversas de x e y\".", o:["1 / (x + y)", "-x - y", "(1/x) + (1/y)", "x⁻¹ * y⁻¹"], a:2, tip:"La inversa multiplicativa de x es 1/x. Sumarlas es (1/x) + (1/y)."},
+  {n:11, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"11. Se tiene un número de dos cifras donde las decenas son 'a' y las unidades son 'b'. ¿Cómo se escribe en su forma desarrollada?", o:["ab", "a + b", "10a + b", "10b + a"], a:2, tip:"Están en base 10. Las decenas (a) se multiplican por 10 y se le suman las unidades (b). Ejemplo: 34 = 10(3) + 4."},
+  {n:12, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"12. Si un número de dos cifras es 10a + b, ¿cuál es la representación del número invertido (al revés)?", o:["10a - b", "ba", "10b + a", "-10a - b"], a:2, tip:"Al invertirlo, 'b' es la decena y 'a' la unidad, por lo que su forma es 10b + a."},
+  {n:13, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"13. Traduce prestando atención a la coma: \"El doble de un número, aumentado en 5\".", o:["2(x + 5)", "x² + 5", "2x + 5", "x/2 + 5"], a:2, tip:"La coma separa. Primero \"el doble de un número\" (2x) y a eso le aumentamos 5: 2x + 5."},
+  {n:14, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"14. Traduce sin la coma: \"El doble de un número aumentado en 5\".", o:["2x + 5", "(2x) + 5", "2(x + 5)", "x + 10"], a:2, tip:"Al no haber coma, \"doble de\" afecta a todo lo que sigue (\"un número aumentado en 5\"): 2(x+5)."},
+  {n:15, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"15. En edades, si la edad actual de Ana es 'x', ¿cuál era su edad hace 10 años?", o:["10 - x", "x - 10", "x / 10", "x + 10"], a:1, tip:"El tiempo pasado se resta a la edad actual: Edad actual (x) - 10 años = x - 10."},
+  {n:16, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"16. En edades, si la edad de Carlos hoy es 'y', ¿cuál será su edad dentro de 5 años?", o:["y + 5", "5y", "y - 5", "y⁵"], a:0, tip:"El tiempo futuro se suma a la edad actual: Edad actual (y) + 5 años = y + 5."},
+  {n:17, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"17. Si hoy te llevo 5 años de diferencia de edad, ¿cuál será nuestra diferencia dentro de 20 años?", o:["25 años", "15 años", "5 años", "No se puede saber"], a:2, tip:"El paso del tiempo nos afecta por igual a todos, por lo tanto la diferencia de edades NUNCA cambia."},
+  {n:18, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"18. Traduce: \"Un número excede a 10 en la misma medida que 20 excede al número\".", o:["x + 10 = 20 + x", "x - 10 = 20 - x", "10 - x = x - 20", "x - 10 = x - 20"], a:1, tip:"Comparar excesos significa igualar diferencias. (x - 10) es lo mismo que (20 - x)."},
+  {n:19, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"19. ¿Cómo planteas \"Por cada 2 hombres hay 3 mujeres\" usando una constante k?", o:["H = 3k, M = 2k", "H = 2+k, M = 3+k", "H = 2k, M = 3k", "H + M = 5k"], a:2, tip:"Es una proporción. Hombres equivalen a 2k y Mujeres a 3k."},
+  {n:20, t:"C", tm:"Planteo de Ecuaciones (Básico)", p:"20. ¿Cómo se representan tres números impares consecutivos?", o:["x, x+1, x+3", "x+1, x+2, x+3", "3x, 3x+2, 3x+4", "2x+1, 2x+3, 2x+5"], a:3, tip:"Un impar tiene la forma general de 2x+1. Sumanos de 2 en 2 para conseguir los siguientes consecutivos impares."},
+  {n:21, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"21. Resuelve: \"El doble de un número, aumentado en 5 es igual a 17\". ¿Cuál es el número?", o:["11", "6", "12", "5"], a:1, tip:"Traduciendo: 2x + 5 = 17. Luego: 2x = 12, lo que da x = 6."},
+  {n:22, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"22. Resuelve: \"El doble de un número aumentado en 5 es igual a 20\". ¿Cuál es el número?", o:["7.5", "10", "15", "5"], a:3, tip:"Traduciendo sin coma: 2(x + 5) = 20. Entonces x + 5 = 10, lo que da x = 5."},
+  {n:23, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"23. A es 3 veces más que B. Si juntos suman 40, ¿cuánto vale B?", o:["10", "30", "8", "32"], a:2, tip:"\"3 veces más\" significa A = 4B. Suma: 4B + B = 40, entonces 5B = 40, y da B = 8."},
+  {n:24, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"24. Dos números están en relación de 3 a 5. Si su suma es 48, ¿cuál es el número mayor?", o:["18", "30", "24", "40"], a:1, tip:"Primer número = 3k, Segundo número = 5k. 3k + 5k = 8k = 48, entonces k = 6. Mayor: 5(6) = 30."},
+  {n:25, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"25. La suma de tres números consecutivos es 33. ¿Cuál es el número menor?", o:["11", "9", "10", "12"], a:2, tip:"Los números son x, x+1, x+2. Su suma: 3x + 3 = 33. Entonces 3x = 30, x = 10 (el número menor)."},
+  {n:26, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"26. La suma de tres números pares consecutivos es 30. ¿Cuál es el número mayor?", o:["10", "8", "14", "12"], a:3, tip:"Pares: x-2, x, x+2. Suma: 3x = 30, entonces x = 10. El mayor es x+2 = 12."},
+  {n:27, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"27. Un número excede a 12 tanto como es excedido por 28. ¿Cuál es el número?", o:["16", "8", "20", "40"], a:2, tip:"Iguala los excesos: x - 12 = 28 - x. Pasando -x a sumar: 2x = 40, x = 20."},
+  {n:28, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"28. El cuadrado de la suma de dos números es 64. Si uno de ellos es 3, ¿cuál es el otro número (asumiendo que es positivo)?", o:["61", "8", "5", "11"], a:2, tip:"Suma: (x + 3)² = 64. La raíz es x + 3 = 8. Despejando: x = 5."},
+  {n:29, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"29. La suma de los cuadrados de dos números es 25. Si uno de ellos es 4, ¿cuál es el otro número (asumiendo que es positivo)?", o:["9", "3", "5", "1"], a:1, tip:"Ecuación: x² + 4² = 25. Entonces x² + 16 = 25, luego x² = 9, de donde x = 3."},
+  {n:30, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"30. La edad de un padre es el triple de la de su hijo. Si ambas edades suman 48 años, ¿qué edad tiene el hijo?", o:["16 años", "36 años", "24 años", "12 años"], a:3, tip:"Padre = 3x, Hijo = x. Suma: 4x = 48, lo que nos da que el hijo tiene x = 12 años."},
+  {n:31, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"31. Las cifras de un número de dos dígitos suman 7. Si se invierte el orden de sus cifras, el nuevo número excede al original en 9. ¿Cuál es el número original?", o:["43", "25", "52", "34"], a:3, tip:"Original: 10a + b. Invertido: 10b + a. Sabemos a+b=7. Y (10b+a) - (10a+b) = 9 -> 9b - 9a = 9 -> b - a = 1. Como a+b=7, resolviendo sistema te sale a=3, b=4. El original era 34."},
+  {n:32, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"32. A excede a B en 10, y la suma de ambos es 50. ¿Cuál es el valor de A?", o:["20", "40", "30", "25"], a:2, tip:"Ecuaciones: A - B = 10; A + B = 50. Sumándolas da: 2A = 60, por lo que A = 30."},
+  {n:33, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"33. En una granja hay gallinas y conejos. Se cuentan 10 cabezas y 26 patas. ¿Cuántas gallinas hay?", o:["3", "5", "7", "8"], a:2, tip:"G + C = 10 (cabezas). 2G + 4C = 26 (patas). Mitad: G + 2C = 13. Restando de la primera: C = 3 conejos, por ende G = 7 gallinas."},
+  {n:34, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"34. El exceso del cuádruple de un número sobre 5 es igual a 15. ¿Cuál es el número?", o:["20", "10", "5", "4"], a:2, tip:"Ecuación: 4x - 5 = 15. Luego: 4x = 20, de lo que resulta x = 5."},
+  {n:35, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"35. Tengo 3 veces más dinero que tú. Si juntos tenemos 100 soles, ¿cuánto dinero tienes tú?", o:["25 soles", "75 soles", "80 soles", "20 soles"], a:3, tip:"\"3 veces más\" significa Yo = 4x, Tú = x. Suma 5x = 100, de manera que tú tienes x = 20 soles."},
+  {n:36, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"36. Hace 4 años la diferencia de nuestras edades era 8 años. ¿Cuál será la diferencia de nuestras edades dentro de 10 años?", o:["14 años", "22 años", "8 años", "18 años"], a:2, tip:"La diferencia de edades nunca cambia por el paso del tiempo. Siempre será 8 años."},
+  {n:37, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"37. Compré un libro que cuesta 4 veces más que un bolígrafo. Si por ambos pagué 60 soles, ¿cuánto costó el bolígrafo?", o:["15 soles", "10 soles", "12 soles", "48 soles"], a:1, tip:"\"4 veces más\" significa 5 veces el valor. 5B + B = 6B = 60 soles. El bolígrafo costó 10 soles."},
+  {n:38, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"38. Si al cuadrado de un número se le resta 9, se obtiene 16. ¿Cuál es el número (asumiendo que es positivo)?", o:["7", "25", "5", "4"], a:2, tip:"Ecuación: x² - 9 = 16. Luego x² = 25, por lo que x = 5."},
+  {n:39, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"39. Gasté la cuarta parte de lo que no gasté. Si en total tenía 50 soles, ¿cuánto gasté?", o:["12.5 soles", "40 soles", "10 soles", "20 soles"], a:2, tip:"Gasté = x. No gasté = 4x. Suma total: x + 4x = 5x = 50. En consecuencia, x (Gasté) = 10 soles."},
+  {n:40, t:"C", tm:"Planteo de Ecuaciones (Intermedio)", p:"40. La suma de dos números es 20 y su diferencia es 6. ¿Cuál es el número mayor?", o:["7", "14", "13", "16"], a:2, tip:"A + B = 20, A - B = 6. Para hallar el mayor, las sumas: 2A = 26, obteniendo A = 13."}
+];
+
+var TSEC=40,TOTAL=QS.length;
+var stu={n:'',a:'',area:''};
+var idx=0,ans=[],tmr=null,tLeft=0,done=false,pickedArea='',transitioning=false;
+var tipoLbl={T:'Teoría',F:'Fórmula',U:'Unidad',C:'Cálculo'};
+
+function selArea(ar,el){pickedArea=ar;document.querySelectorAll('.area-card').forEach(function(c){c.classList.remove('selected');});el.classList.add('selected');chk();}
+function chk(){var n=document.getElementById('inp-n').value.trim();var a=document.getElementById('inp-a').value.trim();var b=document.getElementById('btn-start');if(n&&a&&pickedArea)b.classList.add('ready');else b.classList.remove('ready');}
+function startExam(){stu.n=document.getElementById('inp-n').value.trim();stu.a=document.getElementById('inp-a').value.trim();stu.area=pickedArea;idx=0;ans=[];transitioning=false;sw('screen-exam');renderQ();}
+function sw(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+function renderQ(){
+  done=false;tLeft=TSEC;transitioning=false;
+  var q=QS[idx];var pct=Math.round((idx/TOTAL)*100);
+  document.getElementById('bar-st').innerHTML='<strong>'+stu.n+' '+stu.a+'</strong>';
+  document.getElementById('bar-ctr').textContent=(idx+1)+'/'+TOTAL;
+  document.getElementById('bar-fill').style.width=pct+'%';
+  document.getElementById('bar-pct').textContent=pct+'%';
+  document.getElementById('bar-ok').textContent=ans.filter(function(a){return a.ok;}).length+' ✓';
+  document.getElementById('bar-err').textContent=ans.filter(function(a){return !a.ok;}).length+' ✗';
+  document.getElementById('rst').className='result-stamp';document.getElementById('rst').innerHTML='';
+  var nxBtn=document.getElementById('btn-nx');nxBtn.className='btn-next';
+  nxBtn.innerHTML=(idx<TOTAL-1?'Siguiente':'Ver Resultado')+' <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  var letters=['A','B','C','D'];var optHtml='';
+  for(var oi=0;oi<q.o.length;oi++){
+    var optText=q.o[oi];
+    var isPureMath=/^\$[^$]/.test(optText.trim())&&/[^$]\$$/.test(optText.trim());
+    if(isPureMath){optText=optText.replace(/^\$/,'$$$$').replace(/\$$/,'$$$$');}
+    optHtml+='<div class="opt '+(isPureMath?'opt-display':'')+'" id="o'+oi+'" onclick="pick('+oi+')"><span class="opt-lt">'+letters[oi]+'</span><span class="opt-tx">'+optText+'</span></div>';
+  }
+  document.getElementById('qw').innerHTML=
+    '<div class="timer-row"><div class="timer-ring tr-ok" id="tr"><svg viewBox="0 0 52 52"><circle class="ring-bg" cx="26" cy="26" r="20"/><circle class="ring-bar" id="rb" cx="26" cy="26" r="20"/></svg><span class="ring-txt" id="rt">'+TSEC+'</span></div><div class="timer-meta"><span class="timer-strong">'+TSEC+' segundos</span><span class="timer-sub">'+tipoLbl[q.t]+' · '+q.tm+'</span></div></div>'+
+    '<div class="q-card '+q.t+' q-anim" id="qc"><div class="q-meta"><span class="q-badge">'+tipoLbl[q.t]+'</span><span class="q-tema">'+q.tm+'</span></div><div class="q-text" id="qtext"></div><div class="options" id="opts">'+optHtml+'</div><div class="to-badge" id="tob">⏱ Tiempo agotado — la respuesta correcta está marcada</div><div class="tip-box" id="tipb"><div class="tip-lbl" id="tipl"></div><span id="tipt"></span></div></div>';
+  document.getElementById('qtext').innerHTML=q.p;
+  renderMath(document.getElementById('qw'));window.scrollTo(0,0);startTmr();
+}
+
+function startTmr(){
+  clearInterval(tmr);var circ=125.6;
+  tmr=setInterval(function(){
+    tLeft--;var rb=document.getElementById('rb'),rt=document.getElementById('rt'),tr=document.getElementById('tr');
+    if(!rb){clearInterval(tmr);return;}
+    var p=tLeft/TSEC;rb.style.strokeDashoffset=circ*(1-p);rt.textContent=tLeft;
+    tr.className='timer-ring '+(p>.5?'tr-ok':p>.25?'tr-mid':'tr-low');
+    if(tLeft<=0){clearInterval(tmr);if(!done)timeout();}
+  },1000);
+}
+
+function pick(i){
+  if(done)return;done=true;clearInterval(tmr);
+  var q=QS[idx],ok=i===q.a;
+  ans.push({q:q.n,sel:i,ok:ok,to:false});
+  document.querySelectorAll('.opt').forEach(function(el,j){el.classList.add('dis');if(j===q.a)el.classList.add('c-ok');else if(j===i)el.classList.add('c-err');});
+  document.getElementById('qc').classList.add(ok?'c-ok':'c-err');
+  showTip(ok?'✓ Correcto':'✗ Incorrecto',q.tip);
+  var rs=document.getElementById('rst');rs.className='result-stamp '+(ok?'rs-ok':'rs-err');rs.innerHTML=ok?'✦ Correcto':'✦ Incorrecto';
+  document.getElementById('btn-nx').classList.add('show');
+}
+
+function timeout(){
+  done=true;var q=QS[idx];ans.push({q:q.n,sel:-1,ok:false,to:true});
+  document.querySelectorAll('.opt').forEach(function(el,j){el.classList.add('dis');if(j===q.a)el.classList.add('c-ok');});
+  document.getElementById('tob').classList.add('show');showTip('⏱ Tiempo agotado',q.tip);
+  var rs=document.getElementById('rst');rs.className='result-stamp rs-to';rs.innerHTML='⏱ Tiempo agotado';
+  document.getElementById('btn-nx').classList.add('show');
+}
+
+function showTip(lbl,txt){
+  document.getElementById('tipl').textContent=lbl;document.getElementById('tipt').textContent=txt;
+  document.getElementById('tipb').classList.add('show');
+  setTimeout(function(){var el=document.getElementById('tipb');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});},200);
+}
+
+function nxt(){
+  if(transitioning)return;transitioning=true;clearInterval(tmr);idx++;
+  if(idx>=TOTAL){showResults();return;}
+  var qc=document.getElementById('qc');if(qc)qc.classList.add('out');
+  setTimeout(function(){renderQ();},160);
+}
+
+function showResults(){
+  clearInterval(tmr);sw('screen-results');
+  var ok=ans.filter(function(a){return a.ok;}).length;
+  var to=ans.filter(function(a){return a.to;}).length;
+  var err=TOTAL-ok;
+  var pct=Math.round(ok*2.5);
+  var temas={};
+  QS.forEach(function(q){
+    if(!temas[q.tm])temas[q.tm]={tot:0,ok:0};temas[q.tm].tot++;
+    var a=ans.find(function(a){return a.q===q.n;});if(a&&a.ok)temas[q.tm].ok++;
+  });
+  var record={fecha:new Date().toLocaleString('es-PE'),nombre:stu.n,apellido:stu.a,area:stu.area,puntaje:pct,correctas:ok,incorrectas:err-to,sinTiempo:to,total:TOTAL};
+  sendToSheets(record);showToast();
+
+  var rank=getRank(pct);
+  document.getElementById('r-st').innerHTML='<strong>'+stu.n+' '+stu.a+'</strong> · '+stu.area;
+  var sc=document.getElementById('r-score');sc.textContent=pct;sc.className='big-score '+rank.scoreCls;
+  document.getElementById('r-pct').textContent=ok+' de '+TOTAL+' correctas · 2.5 pts c/u';
+  var bar=document.getElementById('r-bar');bar.style.background=rank.barColor;
+  setTimeout(function(){bar.style.width=pct+'%';},300);
+
+  var msgs=[
+    [95,stu.n+', llegaste al nivel más alto. Eso no pasa por suerte, pasa porque te preparaste de verdad. Ya estás listo.'],
+    [85,stu.n+', tus bases son muy sólidas. Se nota el trabajo que pusiste. Un repaso más a los temas flojos y el ingreso es tuyo.'],
+    [70,stu.n+', estás por encima del promedio, eso ya dice mucho. Mira qué temas fallaste, trabaja eso puntual y vas a subir bastante.'],
+    [50,stu.n+', vas avanzando y eso se nota. Cada vez que practicas estás cerrando la brecha. Sigue así, los resultados van a llegar.'],
+    [30,stu.n+', todavía hay camino por recorrer pero estás en movimiento. Enfócate en los temas con menos aciertos y vuelve pronto.'],
+    [0, stu.n+', este es solo tu primer intento. No te desanimes, todos empezamos desde cero. Estudia un poco cada día y regresa, vas a sorprenderte.']
+  ];
+  var m=msgs.find(function(m){return pct>=m[0];});
+  document.getElementById('r-msg').textContent=m?m[1]:msgs[5][1];
+  document.getElementById('r-ok').textContent=ok;
+  document.getElementById('r-err').textContent=err-to;
+  document.getElementById('r-to').textContent=to;
+
+  var temasArr=Object.entries(temas).map(function(e){return{tm:e[0],ok:e[1].ok,tot:e[1].tot,pct:e[1].tot?Math.round((e[1].ok/e[1].tot)*100):0};});
+  temasArr.sort(function(a,b){return b.pct-a.pct;});
+  var best=temasArr[0],worst=temasArr[temasArr.length-1];
+  var hlEl=document.getElementById('r-highlights');
+  if(hlEl&&best&&worst){
+    hlEl.innerHTML='<div class="r-hl-box"><div class="r-hl-tag up">↑ PUNTO FUERTE</div><div class="r-hl-lbl">Mejor tema</div><div class="r-hl-tema">'+best.tm+'</div><div class="r-hl-score">'+best.ok+'/'+best.tot+' — '+best.pct+'%</div></div><div class="r-hl-box"><div class="r-hl-tag dn">↓ A MEJORAR</div><div class="r-hl-lbl">Tema difícil</div><div class="r-hl-tema">'+worst.tm+'</div><div class="r-hl-score">'+worst.ok+'/'+worst.tot+' — '+worst.pct+'%</div></div>';
+  }
+
+  var bkHtml='';
+  Object.entries(temas).forEach(function(entry){
+    var tm=entry[0],d=entry[1];
+    var p=d.tot?Math.round((d.ok/d.tot)*100):0;
+    var col=p>=85?'#8FBF9F':p>=70?'#C8A448':p>=50?'#9A7AB8':p>=30?'#7A9AAA':'#8A3A4A';
+    var frac=d.ok+' de '+d.tot; bkHtml+='<div class="bd-row"><span class="bd-lbl">'+tm+'</span><div class="bd-track"><div class="bd-bar" style="width:0%;background:'+col+'" data-w="'+p+'"></div></div><span class="bd-sc" style="color:'+col+'">'+frac+'</span></div>';
+  });
+  document.getElementById('r-bk').innerHTML=bkHtml;
+  setTimeout(function(){document.querySelectorAll('.bd-bar').forEach(function(b){b.style.transition='width 1s cubic-bezier(.16,1,.3,1)';b.style.width=b.dataset.w+'%';});},300);
+}
+
+function retry(){
+  clearInterval(tmr);idx=0;ans=[];transitioning=false;stu={n:'',a:'',area:''};
+  sw('screen-register');document.getElementById('inp-n').value='';document.getElementById('inp-a').value='';
+  document.querySelectorAll('.area-card').forEach(function(c){c.classList.remove('selected');});
+  pickedArea='';document.getElementById('btn-start').classList.remove('ready');
+}
+
+function showToast(){var t=document.getElementById('toast');if(t){t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2800);}}
+
+function sendToSheets(record){
+  var el=document.getElementById('sheets-status');if(!el)return;
+  el.style.display='block';el.className='sheets-status sheets-saving';el.textContent='⏳ Guardando resultado...';
+  var rank=getRank(record.puntaje);
+  var url=APPS_SCRIPT_URL+'?fecha='+encodeURIComponent(record.fecha)+'&nombre='+encodeURIComponent(record.nombre)+'&apellido='+encodeURIComponent(record.apellido)+'&area='+encodeURIComponent(record.area)+'&puntaje='+encodeURIComponent(record.puntaje)+'&correctas='+encodeURIComponent(record.correctas)+'&incorrectas='+encodeURIComponent(record.incorrectas)+'&sinTiempo='+encodeURIComponent(record.sinTiempo)+'&total='+encodeURIComponent(record.total)+'&nivel='+encodeURIComponent(rank.label)+'&colorFila='+encodeURIComponent(rank.sheetColor)+'&ordenar=true';
+  fetch(url,{method:'GET',mode:'no-cors'})
+    .then(function(){el.className='sheets-status sheets-ok';el.textContent='✓ Resultado guardado en Google Sheets';})
+    .catch(function(){el.className='sheets-status sheets-err';el.textContent='✗ Error al guardar. Verifica la conexión.';});
+}
+</script>
+</body>
+</html>
